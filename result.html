@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Results for {{ query }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <a href="/" class="back-link">← New Search</a>
+    <h1>Results for "{{ query }}"</h1>
+    <p class="subtitle">{{ count }} products found</p>
+
+    {% if results %}
+      <a href="/download" class="download-btn">⬇ Download CSV</a>
+      <div class="grid">
+        {% for p in results %}
+        <div class="card">
+          <img src="{{ p.image }}" alt="{{ p.name }}" onerror="this.style.display='none'">
+          <h3>{{ p.name }}</h3>
+          <p class="price">
+            {{ p.price }}
+            {% if p.original_price %}<span class="original">{{ p.original_price }}</span>{% endif %}
+          </p>
+          <p class="rating">⭐ {{ p.rating }} ({{ p.review_count }} reviews)</p>
+          <p class="brand">Brand: {{ p.brand }}</p>
+          <p class="seller">Seller: {{ p.seller }}</p>
+          <p class="location">📍 {{ p.location }}</p>
+          <a href="{{ p.product_url }}" target="_blank" class="view-btn">View on Daraz</a>
+        </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p>No products found. Try a different search term.</p>
+    {% endif %}
+  </div>
+</body>
+</html>
